@@ -1,0 +1,134 @@
+
+# ============================================================
+# PIKE LABS DESIGN GUIDE MCP
+# GitHub Actions - Docker Build and Publish
+# ============================================================
+#
+# PURPOSE:
+# Automatically build and publish our Docker image whenever
+# updated code is pushed to the main branch on GitHub.
+#
+# The resulting image will be stored in GitHub Container
+# Registry (GHCR), where TrueNAS can download it.
+# ============================================================
+
+name: Build and Publish Docker Image
+
+# ============================================================
+# WORKFLOW TRIGGERS
+# ============================================================
+
+on:
+
+  # Automatically run when changes are pushed to main.
+  push:
+    branches:
+      - main
+
+  # Allow us to manually trigger the workflow from GitHub.
+  workflow_dispatch:
+
+# ============================================================
+# PERMISSIONS
+# ============================================================
+
+permissions:
+
+  # Allow the workflow to read our repository.
+  contents: read
+
+  # Allow the workflow to publish container images.
+  packages: write
+
+# ============================================================
+# ENVIRONMENT VARIABLES
+# ============================================================
+
+env:
+
+  # GitHub Container Registry address.
+  REGISTRY: ghcr.io
+
+  # The name assigned to our Docker image.
+  IMAGE_NAME: gab-pike/pikelabs-design-guide-mcp
+
+# ============================================================
+# WORKFLOW JOBS
+# ============================================================
+
+jobs:
+
+  build-and-publish:
+
+    # GitHub provides a temporary Ubuntu virtual machine
+    # on which these instructions will execute.
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # ------------------------------------------------------
+      # STEP 1: DOWNLOAD OUR SOURCE CODE
+      # ------------------------------------------------------
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ------------------------------------------------------
+      # STEP 2: CONFIGURE DOCKER BUILDX
+      # ------------------------------------------------------
+
+      # Buildx is an extended Docker build tool that supports
+      # advanced image building and caching capabilities.
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # ------------------------------------------------------
+      # STEP 3: AUTHENTICATE WITH GHCR
+      # ------------------------------------------------------
+
+      # GitHub automatically supplies GITHUB_TOKEN.
+      # We do not need to create or store a password.
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # ------------------------------------------------------
+      # STEP 4: BUILD AND PUBLISH THE DOCKER IMAGE
+      # ------------------------------------------------------
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+
+          # Use the root of our repository as the build context.
+          context: .
+
+          # Use our existing Dockerfile.
+          file: ./Dockerfile
+
+          # Publish the completed image to GHCR.
+          push: true
+
+          # TrueNAS runs on an x86-64 Intel processor.
+          platforms: linux/amd64
+
+          # Assign two tags to the resulting image.
+          #
+          # latest: Most recently published image.
+          # github.sha: Unique identifier for this Git commit.
+          #
+          # The commit-specific tag allows us to roll back
+          # to a previous build if something breaks.
+
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+          # Cache build layers to accelerate future builds.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
