@@ -84,6 +84,7 @@ def get_palette() -> dict:
     return DESIGN_DATA["color_palette"]
 
 
+
 def get_color(color_name: str) -> str:
     """Retrieve the hex value of a specified brand color."""
 
@@ -95,32 +96,41 @@ def get_color(color_name: str) -> str:
     # lower() converts uppercase letters to lowercase.
     color_name = color_name.strip().lower()
 
-    # Retrieve the complete color palette using our
-    # previously defined get_palette() function.
+    # Retrieve the complete color palette.
     palette = get_palette()
 
     # These are the three categories containing brand colors.
-    # A list allows us to store multiple values in one variable.
     categories = [
         "base_layers",
         "text_and_overlays",
         "accents"
     ]
 
-    # A for loop repeats an operation for each item in a list.
-    # Here, we search each color category individually.
+    # Search each color category individually.
     for category in categories:
 
         # Retrieve the dictionary for the current category.
         colors = palette[category]
 
-        # Check whether the requested color exists in this
-        # category's dictionary.
+        # Check whether the requested color exists.
         if color_name in colors:
 
-            # Return the associated hex value.
-            # return also immediately exits the function.
-            return colors[color_name]
+            # Store the associated value in a variable.
+            color_value = colors[color_name]
+
+            # isinstance() checks the data type of an object.
+            #
+            # Base layers and text colors are stored as
+            # dictionaries containing a hex value and a role.
+            #
+            # If the value is a dictionary, retrieve only
+            # the hexadecimal value from its "hex" key.
+            if isinstance(color_value, dict):
+                return color_value["hex"]
+
+            # Accent colors are already stored as strings.
+            # Return the string directly.
+            return color_value
 
     # If the loop finishes without finding the color,
     # raise an exception explaining what went wrong.
