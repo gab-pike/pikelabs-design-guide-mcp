@@ -39,6 +39,9 @@ from mcp.server.mcpserver import MCPServer
 # by referencing them as design.function_name().
 import design
 
+# Import the registration function for our advanced MCP tools.
+from advanced_tools import register_tools
+
 
 # ============================================================
 # SERVER INITIALIZATION
@@ -56,7 +59,7 @@ import design
 
 mcp = MCPServer(
     name="Pike Labs Design Guide",
-    version="0.1.0",
+    version="0.2.0",
     instructions=(
         "Provides the official Pike Labs design system. "
         "Use these tools when designing or developing "
@@ -303,6 +306,16 @@ def get_full_specification() -> dict:
     # Retrieve the entire design specification dictionary.
     return design.get_full_specification()
 
+
+# ============================================================
+# REGISTER ADVANCED DESIGN TOOLS
+# ============================================================
+
+# Attach the nine additional tools to our existing MCP server.
+# This allows us to organize tool definitions in separate modules
+# without creating multiple independent MCP servers.
+
+register_tools(mcp)
 
 
 # ============================================================

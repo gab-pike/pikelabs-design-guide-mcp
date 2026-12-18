@@ -1,2 +1,5 @@
 # Official Model Context Protocol Python SDK
 mcp==2.3.0
+
+# CSS parsing and color interpretation
+tinycss2==1.5.1

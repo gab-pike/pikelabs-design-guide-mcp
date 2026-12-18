@@ -29,9 +29,14 @@ COPY requirements.txt .
 # Install the application's Python dependencies.
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy our Python application files.
+# Copy the core application modules.
 COPY design.py .
 COPY server.py .
+
+# Copy the advanced design toolkit modules.
+COPY generators.py .
+COPY validators.py .
+COPY advanced_tools.py .
 
 # Copy the design specification directory.
 COPY data/ ./data/
