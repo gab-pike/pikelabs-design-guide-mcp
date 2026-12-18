@@ -1,0 +1,8 @@
+name: My MCP Server
+version: 0.0.1
+schema: v1
+
+mcpServers:
+  - name: Astrolog
+    type: sse
+    url: http://10.10.10.156:5010/mcp

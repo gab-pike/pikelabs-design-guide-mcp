@@ -1,0 +1,47 @@
+
+# ============================================================
+# PIKE LABS DESIGN GUIDE MCP
+# Docker Compose configuration
+# ============================================================
+
+services:
+
+  pikelabs-design-guide-mcp:
+
+    # Build the Docker image using our local Dockerfile.
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Assign a recognizable name to the Docker image.
+    image: pikelabs-design-guide-mcp:0.1.0
+
+    # Assign a recognizable name to the running container.
+    container_name: pikelabs-design-guide-mcp
+
+    # Automatically restart the container after a reboot
+    # unless it has been manually stopped.
+    restart: unless-stopped
+
+    # Map host port 5011 to container port 5011.
+    # Format: HOST_PORT:CONTAINER_PORT
+    ports:
+      - "5011:5011"
+
+    # Configure the MCP server.
+    environment:
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "5011"
+
+    # Prevent the container from acquiring additional
+    # operating system privileges.
+    security_opt:
+      - no-new-privileges:true
+
+    # Prevent modifications to the container filesystem.
+    read_only: true
+
+    # Provide temporary writable storage if needed.
+    tmpfs:
+      - /tmp

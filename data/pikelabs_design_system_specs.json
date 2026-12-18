@@ -1,0 +1,457 @@
+{
+  "metadata": {
+    "title": "Pike Labs Design System — Reference Spec",
+    "purpose": "This document is the canonical reference for the Pike Labs / Catppuccin Mocha design system. Provide this file to Claude (or any AI/human collaborator) when building new software, GUIs, dashboards, displays, or documents so everything stays visually consistent. It mirrors the visual brand guide at https://brand.home.pikelabs.net (source: /mnt/Storage/apps/brand/site/index.html on TrueNAS) but is optimized for reading, not looking at.",
+    "owner": "Gabby",
+    "github": "gab-pike",
+    "last_updated": "July 2026",
+    "version": "1.0",
+    "instruction_to_claude": "When generating any UI, stylesheet, ESPHome display config, dashboard card, document, or themed output for Gabby, follow this spec exactly unless she says otherwise. Prefer the exact hex values and token names below. Do not substitute other Catppuccin flavors (Latte, Frappé, Macchiato) — everything is Mocha."
+  },
+  "color_palette": {
+    "base_layers": {
+      "crust": {
+        "hex": "#11111b",
+        "role": "Deepest background (page edges, sidebars, page background)"
+      },
+      "mantle": {
+        "hex": "#181825",
+        "role": "Secondary background (panels, code blocks, cards on base)"
+      },
+      "base": {
+        "hex": "#1e1e2e",
+        "role": "Primary content background"
+      },
+      "surface0": {
+        "hex": "#313244",
+        "role": "Raised elements: cards, table headers, input fields, borders"
+      },
+      "surface1": {
+        "hex": "#45475a",
+        "role": "Hover states, secondary borders"
+      },
+      "surface2": {
+        "hex": "#585b70",
+        "role": "Highest structural layer (rarely needed)"
+      }
+    },
+    "text_and_overlays": {
+      "text": {
+        "hex": "#cdd6f4",
+        "role": "Primary text"
+      },
+      "subtext1": {
+        "hex": "#bac2de",
+        "role": "Body prose, table cells"
+      },
+      "subtext0": {
+        "hex": "#a6adc8",
+        "role": "Secondary/supporting text"
+      },
+      "overlay2": {
+        "hex": "#9399b2",
+        "role": "Subtle labels"
+      },
+      "overlay1": {
+        "hex": "#7f849c",
+        "role": "Metadata, timestamps, placeholders"
+      },
+      "overlay0": {
+        "hex": "#6c7086",
+        "role": "Faintest text, disabled states, comments in code"
+      }
+    },
+    "accents": {
+      "rosewater": "#f5e0dc",
+      "green": "#a6e3a1",
+      "flamingo": "#f2cdcd",
+      "teal": "#94e2d5",
+      "pink": "#f5c2e7",
+      "sky": "#89dceb",
+      "mauve": "#cba6f7",
+      "sapphire": "#74c7ec",
+      "red": "#f38ba8",
+      "blue": "#89b4fa",
+      "maroon": "#eba0ac",
+      "lavender": "#b4befe",
+      "peach": "#fab387",
+      "yellow": "#f9e2af"
+    },
+    "elevation_rule": "Elevation rule: layers *lighten* as they rise (crust → mantle → base → surface0 → surface1). Elevation = layer change + 1px border of the next surface up. No drop shadows."
+  },
+  "semantic_color_roles": {
+    "roles": {
+      "primary": {
+        "role": "Primary / brand accent (headings, links, primary buttons, active nav)",
+        "color": "mauve",
+        "hex": "#cba6f7"
+      },
+      "secondary_accent": {
+        "role": "Secondary accent (sub-headings, hover, secondary highlights)",
+        "color": "lavender",
+        "hex": "#b4befe"
+      },
+      "success": {
+        "role": "Success / healthy / online / moist plants / positive deltas",
+        "color": "green",
+        "hex": "#a6e3a1"
+      },
+      "warning": {
+        "role": "Warning / attention / drying plants / degraded / pending",
+        "color": "yellow",
+        "hex": "#f9e2af"
+      },
+      "error": {
+        "role": "Error / offline / dry plants / failed / overspend",
+        "color": "red",
+        "hex": "#f38ba8"
+      },
+      "info": {
+        "role": "Info / hyperlinks in prose / humidity / water",
+        "color": "blue",
+        "hex": "#89b4fa"
+      },
+      "temperature": {
+        "role": "Temperature / energy / printer heat / eyebrows & labels",
+        "color": "peach",
+        "hex": "#fab387"
+      },
+      "data": {
+        "role": "Data / charts / gauges / secondary series",
+        "color": "teal",
+        "hex": "#94e2d5"
+      },
+      "special": {
+        "role": "Special / astro / moon phases / playful (Astrolog, Oramapico)",
+        "color": "pink",
+        "hex": "#f5c2e7"
+      }
+    },
+    "rules": [
+      "One accent = one job per screen. If green means \"healthy\" on a view, don't reuse it decoratively there.",
+      "Max ~3 accents per screen (semantic status colors excepted).",
+      "Note: the Wiki.js theme is the one intentional exception to \"mauve = primary\" — its established anchor accent is green, with accents rotated across nav cards. Keep it that way there."
+    ],
+    "scope": "Consistent meaning across all platforms — HA dashboards, Flask apps, CYD displays, wiki, everything:"
+  },
+  "typography": {
+    "fonts": {
+      "display": {
+        "family": "Space Grotesk",
+        "css_stack": "'Space Grotesk', system-ui, sans-serif",
+        "used_for": "Headings, buttons, card titles, nav"
+      },
+      "body": {
+        "family": "Inter",
+        "css_stack": "'Inter', system-ui, sans-serif",
+        "used_for": "Paragraphs, tables, labels"
+      },
+      "mono": {
+        "family": "JetBrains Mono",
+        "css_stack": "'JetBrains Mono', 'Fira Code', monospace",
+        "used_for": "Code, data values, timestamps, badges, eyebrows"
+      }
+    },
+    "type_scale": {
+      "hero": {
+        "size_weight": "40–48px / 700",
+        "notes": "One per page; letter-spacing -0.02em"
+      },
+      "h2": {
+        "size_weight": "26px / 600",
+        "notes": "Section headings; letter-spacing -0.01em"
+      },
+      "h3": {
+        "size_weight": "17px / 600",
+        "notes": "Sub-headings, colored Lavender"
+      },
+      "body": {
+        "size_weight": "15px / 400",
+        "notes": "Line-height 1.65, max width 68ch"
+      },
+      "small": {
+        "size_weight": "13px / 400",
+        "notes": "Captions, table cells, metadata"
+      },
+      "eyebrow": {
+        "size_weight": "11.5px / 500 mono",
+        "notes": "UPPERCASE, letter-spacing 0.14em, Peach"
+      }
+    },
+    "notes": [
+      "All free, on Google Fonts, self-hostable as woff2 (self-hosting is a planned upgrade).",
+      "Exception: the Wiki.js theme predates this stack and uses Georgia serif headings (Fraunces in the original demo). That's established; don't retrofit."
+    ]
+  },
+  "spacing_and_shape": {
+    "tokens": {
+      "space-1": {
+        "value": "4px",
+        "use": "Icon gaps, tight inline"
+      },
+      "space-2": {
+        "value": "8px",
+        "use": "Between related small elements"
+      },
+      "space-3": {
+        "value": "16px",
+        "use": "Card padding, grid gaps"
+      },
+      "space-4": {
+        "value": "24px",
+        "use": "Section padding, large cards"
+      },
+      "space-5": {
+        "value": "40px",
+        "use": "Page margins"
+      },
+      "space-6": {
+        "value": "64px",
+        "use": "Between major sections"
+      },
+      "radius-sm": {
+        "value": "6px",
+        "use": "Buttons, inputs; pills use 999px"
+      },
+      "radius-md": {
+        "value": "10px",
+        "use": "Cards, code blocks, tables"
+      },
+      "radius-lg": {
+        "value": "16px",
+        "use": "Hero cards, modals, dashboard tiles"
+      }
+    },
+    "rule": "When in doubt, jump a step on the scale rather than inventing a value."
+  },
+  "component_patterns": {
+    "primary_button": "Mauve fill, Crust text (#11111b), radius-sm, display font 600. Never white text on accents — dark-text-on-pastel is the Catppuccin signature.",
+    "secondary_button": "Surface 0 fill, Surface 1 border, Text color.",
+    "destructive_button": "Red fill, Crust text. Max one per view.",
+    "status_badge": "accent at 15% opacity background + 35% opacity border + full-strength accent text; mono font 11px; pill radius. Example: online = green, degraded = yellow, offline = red, info = blue.",
+    "data_card": "Surface 0 background, radius-lg, display-font title, mono value (large, semantically colored), Overlay 1 caption.",
+    "code_block": "Mantle background, Surface 0 border, radius-md, mono 12.5px. Syntax tints: keywords Mauve, strings Green, values Peach, properties Sky, comments Overlay 0 italic.",
+    "tables": "Surface 0 header row (Lavender display-font text), Mantle body, Surface 0 row borders, radius-md on the container.",
+    "callout_note": "3px Peach left border, Mantle background (Wiki.js uses green-accent blockquotes instead — established)."
+  },
+  "css_custom_properties": {
+    "tokens": {
+      "--rosewater": "#f5e0dc",
+      "--flamingo": "#f2cdcd",
+      "--pink": "#f5c2e7",
+      "--mauve": "#cba6f7",
+      "--red": "#f38ba8",
+      "--maroon": "#eba0ac",
+      "--peach": "#fab387",
+      "--yellow": "#f9e2af",
+      "--green": "#a6e3a1",
+      "--teal": "#94e2d5",
+      "--sky": "#89dceb",
+      "--sapphire": "#74c7ec",
+      "--blue": "#89b4fa",
+      "--lavender": "#b4befe",
+      "--text": "#cdd6f4",
+      "--subtext1": "#bac2de",
+      "--subtext0": "#a6adc8",
+      "--overlay2": "#9399b2",
+      "--overlay1": "#7f849c",
+      "--overlay0": "#6c7086",
+      "--surface2": "#585b70",
+      "--surface1": "#45475a",
+      "--surface0": "#313244",
+      "--base": "#1e1e2e",
+      "--mantle": "#181825",
+      "--crust": "#11111b",
+      "--font-display": "'Space Grotesk',system-ui,sans-serif",
+      "--font-body": "'Inter',system-ui,sans-serif",
+      "--font-mono": "'JetBrains Mono','Fira Code',monospace",
+      "--radius-sm": "6px",
+      "--radius-md": "10px",
+      "--radius-lg": "16px"
+    },
+    "canonical_css": ":root {\n  --rosewater:#f5e0dc; --flamingo:#f2cdcd; --pink:#f5c2e7; --mauve:#cba6f7;\n  --red:#f38ba8; --maroon:#eba0ac; --peach:#fab387; --yellow:#f9e2af;\n  --green:#a6e3a1; --teal:#94e2d5; --sky:#89dceb; --sapphire:#74c7ec;\n  --blue:#89b4fa; --lavender:#b4befe;\n  --text:#cdd6f4; --subtext1:#bac2de; --subtext0:#a6adc8;\n  --overlay2:#9399b2; --overlay1:#7f849c; --overlay0:#6c7086;\n  --surface2:#585b70; --surface1:#45475a; --surface0:#313244;\n  --base:#1e1e2e; --mantle:#181825; --crust:#11111b;\n  --font-display:'Space Grotesk',system-ui,sans-serif;\n  --font-body:'Inter',system-ui,sans-serif;\n  --font-mono:'JetBrains Mono','Fira Code',monospace;\n  --radius-sm:6px; --radius-md:10px; --radius-lg:16px;\n}",
+    "python_colors": {
+      "rosewater": "#f5e0dc",
+      "flamingo": "#f2cdcd",
+      "pink": "#f5c2e7",
+      "mauve": "#cba6f7",
+      "red": "#f38ba8",
+      "maroon": "#eba0ac",
+      "peach": "#fab387",
+      "yellow": "#f9e2af",
+      "green": "#a6e3a1",
+      "teal": "#94e2d5",
+      "sky": "#89dceb",
+      "sapphire": "#74c7ec",
+      "blue": "#89b4fa",
+      "lavender": "#b4befe",
+      "text": "#cdd6f4",
+      "subtext1": "#bac2de",
+      "subtext0": "#a6adc8",
+      "overlay2": "#9399b2",
+      "overlay1": "#7f849c",
+      "overlay0": "#6c7086",
+      "surface2": "#585b70",
+      "surface1": "#45475a",
+      "surface0": "#313244",
+      "base": "#1e1e2e",
+      "mantle": "#181825",
+      "crust": "#11111b"
+    },
+    "esphome": {
+      "color": [
+        {
+          "id": "rosewater",
+          "hex": "F5E0DC"
+        },
+        {
+          "id": "flamingo",
+          "hex": "F2CDCD"
+        },
+        {
+          "id": "pink",
+          "hex": "F5C2E7"
+        },
+        {
+          "id": "mauve",
+          "hex": "CBA6F7"
+        },
+        {
+          "id": "red",
+          "hex": "F38BA8"
+        },
+        {
+          "id": "maroon",
+          "hex": "EBA0AC"
+        },
+        {
+          "id": "peach",
+          "hex": "FAB387"
+        },
+        {
+          "id": "yellow",
+          "hex": "F9E2AF"
+        },
+        {
+          "id": "green",
+          "hex": "A6E3A1"
+        },
+        {
+          "id": "teal",
+          "hex": "94E2D5"
+        },
+        {
+          "id": "sky",
+          "hex": "89DCEB"
+        },
+        {
+          "id": "sapphire",
+          "hex": "74C7EC"
+        },
+        {
+          "id": "blue",
+          "hex": "89B4FA"
+        },
+        {
+          "id": "lavender",
+          "hex": "B4BEFE"
+        },
+        {
+          "id": "ctp_text",
+          "hex": "CDD6F4"
+        },
+        {
+          "id": "subtext1",
+          "hex": "BAC2DE"
+        },
+        {
+          "id": "subtext0",
+          "hex": "A6ADC8"
+        },
+        {
+          "id": "overlay2",
+          "hex": "9399B2"
+        },
+        {
+          "id": "overlay1",
+          "hex": "7F849C"
+        },
+        {
+          "id": "overlay0",
+          "hex": "6C7086"
+        },
+        {
+          "id": "surface2",
+          "hex": "585B70"
+        },
+        {
+          "id": "surface1",
+          "hex": "45475A"
+        },
+        {
+          "id": "surface0",
+          "hex": "313244"
+        },
+        {
+          "id": "ctp_base",
+          "hex": "1E1E2E"
+        },
+        {
+          "id": "mantle",
+          "hex": "181825"
+        },
+        {
+          "id": "crust",
+          "hex": "11111B"
+        }
+      ]
+    },
+    "format_guidance": [
+      "Python dict version (Flask/scripts): keys lowercase color names → hex strings, same values as above.",
+      "ESPHome color version: color: list entries with id: (lowercase name; prefix collisions like text/base as ctp_text/ctp_base) and hex: (uppercase, no #)."
+    ]
+  },
+  "platform_guidance": {
+    "home_assistant_mushroom": {
+      "platform": "Home Assistant / Mushroom",
+      "rules": "Community Catppuccin Mocha theme as base. Icon colors follow §2 semantics. Mauve for the hero entity per dashboard."
+    },
+    "wiki_js": {
+      "platform": "Wiki.js",
+      "rules": "Follow wikijs-blueprint.md (separate doc) — mocha-page/mocha-prose wrappers, green anchor accent, Georgia headings, blank-line rules. That doc wins for wiki pages."
+    },
+    "flask_apps_pocketbook_astrolog_future": {
+      "platform": "Flask apps (Pocketbook, Astrolog, future)",
+      "rules": "Link a shared stylesheet; plan is brand.home.pikelabs.net/mocha.css. Until it exists, embed the §6 token block."
+    },
+    "esphome_cyd_displays": {
+      "platform": "ESPHome / CYD displays",
+      "rules": "ctp_base background, max 3 accents per screen, mono font for values, yellow/red reserved for genuine alerts."
+    },
+    "anything_with_an_official_catppuccin_port": {
+      "platform": "Anything with an official Catppuccin port",
+      "rules": "Use the official port (github.com/catppuccin) rather than hand-rolling."
+    }
+  },
+  "hard_rules": {
+    "do": [
+      "use Crust (dark) text on accent-filled elements.",
+      "build elevation with the layer ladder + 1px borders, not shadows.",
+      "keep body text in Text/Subtext 1; accents carry meaning, not decoration."
+    ],
+    "dont": [
+      "use pure black #000 or pure white #fff anywhere.",
+      "put accent text on accent backgrounds (pastel-on-pastel has no contrast).",
+      "mix Mocha with other Catppuccin flavors in one interface.",
+      "use more than ~3 accents on a screen (status semantics excepted)."
+    ]
+  },
+  "where_things_live": {
+    "locations": {
+      "visual_brand_guide_this_spec_but_pretty": "https://brand.home.pikelabs.net — nginx:alpine container on TrueNAS, files at /mnt/Storage/apps/brand/site/, updatable via SMB (smb://10.10.10.156/apps).",
+      "this_spec": "keep alongside wikijs-blueprint.md; paste into new Claude conversations when starting design-adjacent work.",
+      "planned": "shared mocha.css served from the brand site; self-hosted fonts in site/fonts/."
+    },
+    "companion_documents": "Companion documents: wikijs-blueprint.md (wiki structure & conventions), wiki-project-summary-format-instructions.md (project write-up format). This spec covers visual/brand decisions; those cover wiki page structure."
+  }
+}

@@ -1,0 +1,24 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Editor configuration
+.vscode/
+.vscodium/
+
+# Testing cache
+.pytest_cache/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
